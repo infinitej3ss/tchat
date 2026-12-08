@@ -1,42 +1,38 @@
 package main
 
 import (
-	"flag"
 	"net"
+	"golang.org/x/net/ipv4"
 )
 
-type chatClient struct {
-	devModeEnabled bool
-	socket         net.Conn
-	data           Peer
-	peers          []Peer
+type ChatClient {
+
 }
+
+type Message struct {
+	Type string `json:"type"`
+	ID string `json:"id"`
+	Port int `json:"port"`
+}
+
+const groupAddr = "239.255.42.99:60640"
 
 func main() {
-	var client chatClient
-	client.init()
-}
 
-func (c *chatClient) init() {
-
-	// Code to parse dev mode flag
-	devModePtr := flag.Bool("dev", false, "enable dev mode")
-	flag.Parse()
-	c.devModeEnabled = *devModePtr
-
-	// Get ports that this client will communicate on
-	var myPort int
-	if c.devModeEnabled {
-		myPort = GetSocketPort(int(DEV_MODE)) // dev mode ports (multiple clients on same host)
-	} else {
-		myPort = GetSocketPort(int(USER_MODE)) // non-dev mode ports (same across clients, one pair)
+	// 1. Join multicast group
+	addr, err := net.ResolveUDPAddr("udp4", groupAddr)
+	if err != nil {
+		log.Fatal(err)
 	}
 
-	// Finalize user data (name and nonce)
-	//c.data = Peer{GetUsername(), GenerateNonce(), myPort}
+	// 2. Send announcements to group
+	
 
-	// Goroutine for managing peer announcements
-	for {
+	// 3. Receive announcements from peers
 
-	}
+
+	// 4. Add peer to data structure
+
+
+	// 5. Send periodic messages to peers
 }
